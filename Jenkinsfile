@@ -10,7 +10,7 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                sh 'cp -r C:/Windows/system32/config/systemprofile/AppData/Local/Jenkins/.jenkins/workspace/MyPortfolio-deploy/* C:/inetpub/MyPortfolio/'
+                sh 'MSYS_NO_PATHCONV=1 robocopy C:/Windows/system32/config/systemprofile/AppData/Local/Jenkins/.jenkins/workspace/MyPortfolio-deploy/* C:/inetpub/MyPortfolio/ /MIR; [ $? -lt 8 ]'
             }
         }
     }
